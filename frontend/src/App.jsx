@@ -1,8 +1,10 @@
+import SearchBar from "./components/SearchBar";
+
 function App() {
   return (
-    <>
-      <div class="">hello uwu</div>
-    </>
+    <div className="max-w-2xl mx-auto my-50">
+      <SearchBar />
+    </div>
   )
 }
 
