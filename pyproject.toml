@@ -1,19 +1,13 @@
 [project]
 name = "semantica"
 version = "0.1.0"
-description = ""
-authors = [
-    {name = "github-main-user",email = "kolya.skripn@mail.ru"}
-]
+description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi[standard] (>=0.119.0,<0.120.0)",
-    "pydantic (>=2.12.3,<3.0.0)",
-    "pydantic-settings (>=2.11.0,<3.0.0)"
+    "fastapi[standard]>=0.120.0",
+    "langchain>=1.0.2",
+    "langchain-ollama>=1.0.0",
+    "pydantic>=2.12.3",
+    "pydantic-settings>=2.11.0",
 ]
-
-
-[build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
