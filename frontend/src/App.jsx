@@ -1,19 +1,17 @@
 import SearchPage from "./components/SearchPage";
 import CreatePage from "./components/CreatePage";
 import { useState } from "react";
+import NavBar from "./components/NavBar";
 
 function App() {
-  const [currentPage, setCurrentPage] = useState("create");
+  const [currentTab, setCurrentTab] = useState("create");
 
   return (
     <>
-      <div className="max-w-2xl mx-auto flex items-center gap-2 p-2">
-        <div onClick={() => setCurrentPage("create")} className={`text-lg cursor-pointer ${currentPage === "create" ? "border-b-2 border-black" : ""}`}>create</div>
-        <div onClick={() => setCurrentPage("search")} className={`text-lg cursor-pointer ${currentPage === "search" ? "border-b-2 border-black" : ""}`}>search</div>
-      </div>
+      <NavBar currentTab={currentTab} setCurrentTab={setCurrentTab} />
       <div className="max-w-2xl mx-auto my-5">
-        {currentPage === "create" && <CreatePage />}
-        {currentPage === "search" && <SearchPage />}
+        {currentTab === "create" && <CreatePage />}
+        {currentTab === "search" && <SearchPage />}
       </div>
     </>
   )

@@ -1,7 +1,14 @@
-function AddPanel() {
+function AddPanel({ onSubmit, value, onChange }) {
   return (
-    <form className="flex items-center gap-0.5">
-      <input type="text" placeholder="Type something" name="query" className="grow-1 border-1 border-black p-2 rounded-md placeholder-gray-600" />
+    <form className="flex items-center gap-1" onSubmit={onSubmit}>
+      <input
+        type="text"
+        placeholder="Type something"
+        name="content"
+        className="grow ring ring-black p-2 rounded-md placeholder-gray-600 focus:outline-none focus:ring-2"
+        value={value}
+        onChange={onChange}
+      />
       <button type="submit" className="bg-black text-white py-2 px-4 rounded-md cursor-pointer">Add</button>
     </form>
   );
