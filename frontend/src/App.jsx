@@ -3,35 +3,29 @@ import Modal from "./components/Modal";
 import SearchBar from "./components/SearchBar";
 import DocumentItem from "./components/DocumentItem";
 import CreateForm from "./components/CreateForm";
+import { createDocument, searchDocuments } from "./services/api";
 
 function App() {
   const [documents, setDocuments] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleSearch = (query) => {
-    fetch(`http://localhost:8000/documents/?query=${query}`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        }
-      })
-      .then((response) => response.json())
-      .then((data) => setDocuments(data));
+  const handleSearch = async (query) => {
+    try {
+      const data = await searchDocuments(query);
+      setDocuments(data);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
-  const handleCreation = (content) => {
-    fetch("http://localhost:8000/documents/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ content }),
-    }).then((response) => {
-      if (response.ok) {
-        handleSearch("");
-        setIsModalOpen(false);
-      }
-    });
+  const handleCreation = async (content) => {
+    try {
+      await createDocument(content);
+      await handleSearch("");
+      setIsModalOpen(false);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   useEffect(() => {
