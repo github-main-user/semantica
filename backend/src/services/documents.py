@@ -12,5 +12,5 @@ class DocumentService:
         document = Document(page_content=text)
         self._vector_store.add_documents([document])
 
-    def search_documents(self, query: str) -> list[str]:
-        return [doc.page_content for doc in self._vector_store.similarity_search(query)]
+    def search_documents(self, query: str) -> list[Document]:
+        return self._vector_store.similarity_search(query)

@@ -42,7 +42,7 @@ function App() {
         </div>
         <div className="mt-4 flex flex-col gap-2">
           {documents.map((doc, index) => (
-            <DocumentItem index={index} content={doc.content} />
+            <DocumentItem key={doc.id} index={index} content={doc.content} />
           ))}
         </div>
       </div>
